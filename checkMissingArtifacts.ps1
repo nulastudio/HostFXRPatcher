@@ -65,6 +65,31 @@ function Check-Arch($path) {
             if ($version -match "^v9.") {
                 continue
             }
+        } elseif ($arch -eq "linux-s390x") {
+            if ($version -match "^v1.") {
+                continue
+            }
+            if ($version -match "^v2.") {
+                continue
+            }
+            if ($version -match "^v3.") {
+                continue
+            }
+            if ($version -match "^v5.") {
+                continue
+            }
+            if ($version -match "^v6.") {
+                continue
+            }
+            if ($version -match "^v7.") {
+                continue
+            }
+            if ($version -match "^v8.") {
+                continue
+            }
+            if ($version -match "^v9.") {
+                continue
+            }
         }
 
         if (!(Test-Path "${path}/${arch}.Release") -or !(Get-ChildItem "${path}/${arch}.Release").Length) {

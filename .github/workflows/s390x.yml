@@ -1,0 +1,21 @@
+name: Build S390x HostFXR
+
+on:
+  workflow_dispatch:
+
+jobs:
+  linux-s390x:
+    name: Build linux-s390x Artifacts
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: Patcher
+      - run: |
+            git clone https://github.com/dotnet/runtime.git
+            cp -r ./HostFXRPatcher/ ./runtime/HostFXRPatcher
+            docker run --rm -v ~/work/HostFXRPatcher/HostFXRPatcher/runtime:/runtime -w /runtime -e ROOTFS_DIR=/crossrootfs/s390x/ mcr.microsoft.com/dotnet-buildtools/prereqs:azurelinux-3.0-net10.0-cross-s390x bash -c 'git config --global --add safe.directory /runtime ; cd HostFXRPatcher ; pwsh updateVersionReleases.ps1 ; ROOTFS_DIR=/crossrootfs/s390x pwsh ./buildPatch.ps1 -rid linux-s390x -configuration Release -versions ${{ vars.VERSIONS }} -portable -stripsymbols -cross'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: patched-hostfxr_linux-s390x
+          path: runtime/artifacts-patched
